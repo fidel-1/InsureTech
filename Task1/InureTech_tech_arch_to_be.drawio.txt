@@ -1,0 +1,122 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="InureTech_to-be" id="task1-tobe-arch">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <mxCell id="az-1" value="Зона доступности 1 (ru-central1-a)&#xa;Active" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="100" y="240" width="400" height="600" as="geometry" />
+        </mxCell>
+        <mxCell id="az-2" value="Зона доступности 2 (ru-central1-b)&#xa;Active" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="540" y="240" width="400" height="600" as="geometry" />
+        </mxCell>
+        <mxCell id="az-3" value="Зона доступности 3 (ru-central1-c)&#xa;Active" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="980" y="240" width="400" height="600" as="geometry" />
+        </mxCell>
+
+        <mxCell id="client-browser" value="Браузер пользователя" style="shape=actor;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="690" y="20" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cdn-node" value="CDN (Content Delivery Network)&#xa;Кэширование статики по РФ" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="640" y="110" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l7-balancer" value="L7 Load Balancer&#xa;(Active-Active Failover &amp; Health checks)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="210" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="k8s-cluster" value="Stretched Kubernetes Cluster (namespace: InsureTech) + HPA" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=none;strokeColor=#3333ff;dashed=0;strokeWidth=2;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="120" y="300" width="1240" height="300" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ingress-a" value="Ingress Controller Z1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="k8s-cluster">
+          <mxGeometry x="100" y="40" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ingress-b" value="Ingress Controller Z2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="k8s-cluster">
+          <mxGeometry x="540" y="40" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ingress-c" value="Ingress Controller Z3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="k8s-cluster">
+          <mxGeometry x="980" y="40" width="160" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="app-group-1" value="core-app / client-info / aggregators&#xa;(Pods under HPA)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cce5ff;strokeColor=#0066cc;" vertex="1" parent="k8s-cluster">
+          <mxGeometry x="80" y="140" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="app-group-2" value="core-app / client-info / aggregators&#xa;(Pods under HPA)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cce5ff;strokeColor=#0066cc;" vertex="1" parent="k8s-cluster">
+          <mxGeometry x="520" y="140" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="app-group-3" value="core-app / client-info / aggregators&#xa;(Pods under HPA)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cce5ff;strokeColor=#0066cc;" vertex="1" parent="k8s-cluster">
+          <mxGeometry x="960" y="140" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db-master" value="PostgreSQL&#xa;(Master)&#xa;R/W" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#ffcccc;strokeColor=#ff0000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="650" width="100" height="120" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="db-replica-1" value="PostgreSQL&#xa;(Replica)&#xa;Read Only" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#cce5ff;strokeColor=#0066cc;" vertex="1" parent="1">
+          <mxGeometry x="690" y="650" width="100" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db-replica-2" value="PostgreSQL&#xa;(Replica)&#xa;Read Only" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#cce5ff;strokeColor=#0066cc;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="650" width="100" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-backup" value="S3 Object Storage&#xa;(WAL Backups / pgBackRest)&#xa;RPO = 15 min" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="690" y="850" width="120" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-browser-cdn" edge="1" parent="1" source="client-browser" target="cdn-node">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-cdn-l7" edge="1" parent="1" source="cdn-node" target="l7-balancer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge-l7-ing1" value="Health Check OK" edge="1" parent="1" source="l7-balancer" target="ingress-a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-l7-ing2" value="Health Check OK" edge="1" parent="1" source="l7-balancer" target="ingress-b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-l7-ing3" value="Health Check OK" edge="1" parent="1" source="l7-balancer" target="ingress-c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-ing1-app1" edge="1" parent="k8s-cluster" source="ingress-a" target="app-group-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-ing2-app2" edge="1" parent="k8s-cluster" source="ingress-b" target="app-group-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-ing3-app3" edge="1" parent="k8s-cluster" source="ingress-c" target="app-group-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-app1-dbm" value="Read / Write" edge="1" parent="1" source="app-group-1" target="db-master">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-app2-dbr1" value="Read Only" edge="1" parent="1" source="app-group-2" target="db-replica-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-app3-dbr2" value="Read Only" edge="1" parent="1" source="app-group-3" target="db-replica-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-dbm-dbr1" value="Streaming Replication" style="edgeStyle=orthogonalEdgeStyle;dashed=1;" edge="1" parent="1" source="db-master" target="db-replica-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-dbm-dbr2" value="Streaming Replication" style="edgeStyle=orthogonalEdgeStyle;dashed=1;" edge="1" parent="1" source="db-master" target="db-replica-2">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="300" y="800" /><mxPoint x="1180" y="800" /></Array></mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge-dbm-s3" value="WAL Archiving (каждые 15 мин)" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="db-master" target="s3-backup">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="300" y="890" /></Array></mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

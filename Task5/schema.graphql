@@ -1,0 +1,33 @@
+schema {
+  query: Query
+}
+
+type Query {
+  # Единая точка входа для получения клиента по ID
+  client(id: ID!): Client
+}
+
+type Client {
+  id: ID!
+  name: String
+  age: Int
+  
+  # Вложенные ресурсы (Резолвятся только если клиент явно их запросил)
+  documents: [Document!]
+  relatives: [Relative!]
+}
+
+type Document {
+  id: ID!
+  type: String
+  number: String
+  issueDate: String
+  expiryDate: String
+}
+
+type Relative {
+  id: ID!
+  relationType: String
+  name: String
+  age: Int
+}
